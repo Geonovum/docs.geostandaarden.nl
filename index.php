@@ -172,7 +172,7 @@
 
 <body>
 <div class="page">
-<img class="block-sitebranding__logo" src="https://www.geonovum.nl/logo.svg" alt="Home">
+<img class="block-sitebranding__logo" src="https://www.geonovum.nl/logo.svg" alt="Geonovum">
 <h1>TESTOMGEVING Standaarden en technische documenten</h1>
 <h1><b>LET OP: DIT IS EEN TESTOMGEVING</b></h1>
 <p>Op <a href="https://docs.geostandaarden.nl/">https://docs.geostandaarden.nl/</a> publiceert Geonovum standaarden en technische documenten.</p>
