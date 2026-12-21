@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="generator" content="ReSpec 37.2.0">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+      
+      
+      
+<meta name="author" content="Geonovum">
+      
+      
+      
+      
+<link rel="shortcut icon" type="image/x-icon" href="https://docs.geostandaarden.nl/media/Geonovum.ico">
+      
+
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2):has(+a.self-link){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-.7em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
+</style>
+<style id="respec-nlgov">
+img.license{float:left;padding-right:5px;background:0 0}
+</style>
+<meta name="color-scheme" content="light">
+<title>No Title</title>
+<script id="initialUserConfig" type="application/json">{
+  "title": "BGT Werkafspraak Overbouw en onderbouw",
+  "shortName": "bgtwerkafspraakoverbouwenonderbouw",
+  "pubDomain": "bgt",
+  "specStatus": "def",
+  "specType": "WA",
+  "license": "cc-by",
+  "publishDate": "2027-01-01",
+  "publishVersion": [],
+  "github": "https://github.com/geonovum/bgtwerkafspraakoverbouwenonderbouw/",
+  "authors": [
+    {
+      "name": "Geonovum",
+      "company": "Geonovum",
+      "companyURL": "https://www.geonovum.nl"
+    }
+  ],
+  "editors": [
+    {
+      "name": "Silvy Horbach",
+      "company": "Geonovum",
+      "companyURL": "https://www.geonovum.nl"
+    }
+  ],
+  "localBiblio": {
+    "MIM12": {
+      "title": "MIM - Metamodel Informatie Modellering (Versie 1.2)",
+      "href": "https://docs.geostandaarden.nl/mim/def-st-mim-20240613/",
+      "authors": [
+        "..."
+      ],
+      "publisher": "Geonovum",
+      "editors": [
+        "Geonovum"
+      ],
+      "date": "2024-06-13",
+      "status": "Definitief"
+    }
+  }
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/base.css"></head>
+   <body class="informative"><h1 id="title" class="title">No Title</h1>
+      
+      <nav id="toc"><h2 class="introductory" id="inhoudsopgave">Inhoudsopgave</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#4943F2C6"><bdi class="secno">1. </bdi>Aanleiding</a></li><li class="tocline"><a class="tocxref" href="#543442A1"><bdi class="secno">2. </bdi>Doel van de werkafspraak</a></li><li class="tocline"><a class="tocxref" href="#384177D2"><bdi class="secno">3. </bdi>Uitgangspunten voor het registreren van overbouw en onderbouw</a></li><li class="tocline"><a class="tocxref" href="#792BF0F2"><bdi class="secno">4. </bdi>Afbakeningsregels van registratie van overbouw en onderbouw</a></li><li class="tocline"><a class="tocxref" href="#7F88DDAE"><bdi class="secno">5. </bdi>Gebruik en uitwisseling</a></li><li class="tocline"><a class="tocxref" href="#52E7E10C"><bdi class="secno">6. </bdi>Kwaliteitsindicatoren</a></li><li class="tocline"><a class="tocxref" href="#47426A27"><bdi class="secno">7. </bdi>Beheeraspecten</a></li><li class="tocline"><a class="tocxref" href="#47F5EA8C"><bdi class="secno">A. </bdi>Bijlage voorbeelden van afbakening<sup>1</sup></a><ol class="toc"><li class="tocline"><a class="tocxref" href="#4033CD55"><bdi class="secno">A.1 </bdi>A] Situatie: pand met overbouw en onderbouw (kelder) die groter is dan het pand.</a></li><li class="tocline"><a class="tocxref" href="#67869ACD"><bdi class="secno">A.2 </bdi>B] situatie: pand&nbsp; bestaande uit 2 bovengrondse ingangen (multivlak) en als onderbouw een ondergrondse parkeergarage met dezelfde BAG-identificatie: 1 BAG pand, 2 BGT panden.</a></li><li class="tocline"><a class="tocxref" href="#1EE54FDE"><bdi class="secno">A.3 </bdi>C] situatie van een flat met een grote afzonderlijke en geheel ondergrondse pand (parkeergarage): 2 BAG panden, 2 BGT panden.</a></li><li class="tocline"><a class="tocxref" href="#73F77CBD"><bdi class="secno">A.4 </bdi>D] Voorbeeld van meerdere overbouwen bij een pand</a></li></ol></li></ol></nav>
+      <section class="chapter" id="aanleiding"><h2 id="4943F2C6"><bdi class="secno">1. </bdi>Aanleiding</h2><p>Aanleiding zijn de volgende knelpunten die in de huidige situatie zijn geconstateerd:   </p>
+<ol type="1"><li>Het is formeel niet toegestaan om de geometrie van (delen van) panden op andere relatieve hoogten dan 0, vast te leggen in de BGT, met uitzondering van de genoemde uitzonderingen in paragraaf 10.7.1 van de BGT-gegevenscatalogus.</li>
+<li>Software in de gehele keten controleert niet op deze formele regel, niet aan de voorkant (in de aanlevering aan de LV) noch aan de achterkant (kwaliteitsdashboard). </li>
+<li>Uit de inhoud van de BGT blijkt dat bronhouders, al dan niet wetende dat het feitelijk niet mag, panden op andere relatieve hoogten leggen, in andere situaties dan de benoemde uitzonderingen.</li>
+</ol>
+Daarnaast valt het op dat:   
+<ul><li>Er voor knelpunt 1 technisch geen belemmering is om geometrieën van over- en/of onderbouw van panden op andere relatieve hoogten vast te leggen in de landelijke voorziening van de BGT (LV-BGT). Van deze technische mogelijkheid wordt door meerdere bronhouders gebruik gemaakt. </li>
+<li>Er wordt door bronhouders momenteel op verschillende wijze invulling gegeven aan vastlegging van overbouw en onderbouw. Dit draagt niet bij aan een uniforme BGT.</li>
+</ul></section>
+      <section class="chapter" id="doel-van-de-werkafspraak"><h2 id="543442A1"><bdi class="secno">2. </bdi>Doel van de werkafspraak</h2><p>Het doel van deze werkafspraak is het uniform en controleerbaar registreren van overbouw en onderbouw in de BGT, zodanig dat:  </p>
+<ol type="1"><li>De bestaande koppeling met BAG-panden behouden blijft;</li>
+<li>De geometrie realistisch aansluit bij de fysieke situatie;</li>
+<li>De gegevens bruikbaar blijven voor landelijke voorzieningen en afnemers;</li>
+<li>Het registreren van overbouw en onderbouw bijdraagt aan het synchroon houden van de contouren van BAG- BGT panden;</li>
+<li>Bijhouding en inwinning efficiënt en eenduidig is;</li>
+<li>Het zoveel mogelijk aansluiten bij de huidige praktijk;</li>
+</ol></section>
+      <section class="chapter" id="uitgangspunten-voor-het-registreren-van-overbouw-en-onderbouw"><h2 id="384177D2"><bdi class="secno">3. </bdi>Uitgangspunten voor het registreren van overbouw en onderbouw</h2><p>In het overleg met de Begeleidingsgroep Geo Basisobjecten d.d. 20 maart 2025 zijn de volgende uitgangspunten voor de uitwerking vastgesteld:   </p>
+<ul><li>                    Het is formeel <b>toegestaan</b> dat geometrieën van delen van panden op relatieve hoogte(n) anders dan 0 in de landelijke voorziening van de BGT worden vastgelegd, naast de uitzonderingen in paragraaf 10.7.1 van de BGT-gegevenscatalogus;</li>
+<li>                    Geometrieën van overstekende delen van panden op relatieve hoogte(n) groter dan 0 worden in deze werkafspraak overbouw genoemd;</li>
+<li>                    Geometrieën van uitstekende delen van panden op relatieve hoogte(n) kleiner dan 0 worden in deze werkafspraak onderbouw genoemd;</li>
+<li>                    De registratie van overbouw en onderbouw is optioneel, maar indien toegepast moet het voldoen aan deze werkafspraak;</li>
+<li>                    Overbouw en onderbouw wordt geregistreerd als BGT objecttype Pand;</li>
+<li>                    Alle relatieve hoogten tussen -10 en +10 zijn toegestaan voor het registreren van overbouw en onderbouw</li>
+</ul>
+<br>
+<br>
+Door de werkgroep zijn de volgende uitgangspunten toegevoegd:  
+<ul><li>Er is geen wijziging van het objecttype Pand in de BGT|IMGeo gegevenscatalogus nodig. De registratie gebeurt binnen de bestaande mogelijkheden van BGT|IMGeo.</li>
+<li>Elk BAG-identificatie mag maar één keer voorkomen in LV-BGT bij een actueel (niet historisch) pand met status = bestaand én relatieve hoogte = 0.</li>
+<li>De eventuele over- en onderbouwen, die elk een ander BGT-identificatie hebben, en behoren bij het BGT pand op maaiveld, hebben alle hetzelfde BAG-identificatie als dat BGT pand op maaiveld. </li>
+<li>De samengevoegde geometrieën van alle geregistreerde BGT panden met dezelfde BAG-pand-identificatie (grondvlak, overbouw en onderbouw) moet overeenkomen met de BAG-pandgeometrie (projectie van totale geometrie op maaiveld).</li>
+</ul></section>
+      <section class="chapter" id="afbakeningsregels-van-registratie-van-overbouw-en-onderbouw"><h2 id="792BF0F2"><bdi class="secno">4. </bdi>Afbakeningsregels van registratie van overbouw en onderbouw</h2><p>Delen van panden die zich boven maaiveld bevinden (overbouw):   </p>
+<ol type="1"><li>De geometrie van overbouw van een pand wordt in de BGT vastgelegd met het objecttype Pand en een relatieve hoogte &gt; 0.</li>
+<li>Een overbouw kan alleen voorkomen als er ook een pand met dezelfde BAG-identificatie op maaiveld (relatieve hoogte is 0) aanwezig is, met uitzondering van de in paragraaf 10.7.1 van de catalogus BGT 2.1 genoemde uitzonderingen. Zie voorbeeld A in de Bijlage.</li>
+<li>Alleen de uítstekende delen - uítstekend ten opzichte van maaiveld - van de overbouw worden afgebakend (zoals uitkragende delen van panden);</li>
+<li>De geometrie van uítstekende delen (zoals verblijfsruimtes hangend boven maaiveld) krijgen een relatieve hoogte &gt; 0, zoveel mogelijk in overeenstemming met de werkelijke situatie.</li>
+<li>Meerdere overbouwen met dezelfde relatieve hoogte &gt; 0 die bij één BGT pand horen op maaiveld (d.w.z. met eenzelfde BAG-identificatie) worden vastgelegd als afzonderlijke BGT panden met dezelfde relatieve hoogte &gt; 0 (dus niet als multi-geometrie);</li>
+<li>Overlapping is alleen toegestaan tussen geometrieën van overbouw met verschillende relatieve hoogte; er is geen overlap toegestaan tussen geometrieën van overbouw met gelijke relatieve hoogte.</li>
+<li>Niet betreedbare kolommen op maaiveld worden niet uitgesneden in de geometrie van de overbouw.</li>
+</ol>
+<br>
+<br>
+Delen van panden die zich onder maaiveld bevinden (onderbouw):  
+<br>
+<br>
+<ol type="1"><li>De geometrie van onderbouw van een pand wordt in de BGT vastgelegd met het objecttype Pand en een relatieve hoogte &lt; 0.</li>
+<li>Een onderbouw kan alleen voorkomen als er ook een pand met dezelfde BAG-identificatie op maaiveld (met relatieve hoogte = 0), aanwezig is.</li>
+<li>Geheel ondergrondse panden, - die niet horen bij een&nbsp; pand op maaiveld, met status bestaand én met dezelfde BAG-identificatie -, zijn geen onderbouw. Ze worden met een relatieve hoogte &lt; 0 vastgelegd  en zijn daarmee een uitzondering&nbsp;op de regel dat panden altijd op maaiveld liggen, net als bv brugwachterhuisjes ook een uitzondering zijn. Zie voorbeeld C in de bijlage.</li>
+<li>Alleen de uítstekende delen - uítstekend ten opzichte van maaiveld - van de onderbouw worden afgebakend (zoals uitkragende delen van panden);</li>
+<li>De geometrie van uítstekende delen (zoals kelders of inpandige parkeergarages) krijgen een relatieve hoogte &lt; 0, zoveel mogelijk in overeenstemming met de werkelijke situatie.</li>
+<li>Meerdere onderbouwen met dezelfde relatieve hoogte &lt; 0 die bij één BGT pand horen op maaiveld (d.w.z. met eenzelfde BAG-identificatie) worden vastgelegd als afzonderlijke BGT panden met dezelfde relatieve hoogte &lt; 0  (dus niet als multi-geometrie);</li>
+<li>Overlapping is alleen toegestaan tussen geometrieën van onderbouw met verschillende relatieve hoogte; er is geen overlap toegestaan tussen geometrieën van onderbouw met gelijke relatieve hoogte.</li>
+<li>Als één BAG pand ondergrondse delen (bijvoorbeeld parkeerkelder) én bovengrondse delen (bijvoorbeeld ingangen/trappenhuisjes/liften/ etc.)&nbsp;heeft (die niet als afzonderlijk BAG pand(en) zijn benoemd), dan worden:<ul><li>    De  bovengrondse delen als BGT pand op maaiveld&nbsp;vastgelegd (multivlak als het meerdere losse delen zijn)</li>
+<li>    Het ondergrondse deel wordt vastgelegd als onderbouw, met hetzelfde BAG-identificatie, waarbij alleen de uítstekende delen van de geometrie worden opgenomen(d.w.z. dat de ingangen/trappenhuisjes/liften/ etc. uitgesneden worden in de geometrie van de onderbouw). Zie voorbeeld B.</li>
+</ul>
+</li>
+<li>Niet betreedbare kolommen op maaiveld worden niet uitgesneden in de geometrie van de onderbouw.</li>
+</ol>
+<br>
+<br>
+Panden op maaiveld:  
+<br>
+<br>
+<ol type="1"><li>Geometrie van panden op maaiveld blijven op relatieve hoogte = 0 en de afzonderlijke geometrieën vormen samen een multi-vlak.</li>
+</ol>
+<br>
+<br>
+Totale pand:  
+<br>
+<br>
+<ol type="1"><li>De samengestelde 2D-projectie van alle geometrieën van het BGT pand bij elkaar, waarbij onderlinge overlap is geëlimineerd, is topologisch aangesloten én is gelijk aan de BAG geometrie van dat pand.</li>
+<li>Van de BGT panden met dezelfde BAG-identificatie mag&nbsp;maar één BGT pand de volledige nummeraanduidingsreeks (NAR) krijgen, die gerelateerd is aan dat BAG-pand.&nbsp;Deze NAR wordt geplaatst in een BGT pand (met status = bestaand) met een relatieve hoogte = 0. Voor een geheel ondergronds pand met relatieve hoogte &lt; 0 wordt de NAR in dat pand geplaatst.</li>
+</ol></section>
+      <section class="chapter" id="gebruik-en-uitwisseling"><h2 id="7F88DDAE"><bdi class="secno">5. </bdi>Gebruik en uitwisseling</h2><p>De gegevens worden aangeboden aan de Landelijke Voorziening BGT.</p>
+</section>
+      <section class="chapter" id="kwaliteitsindicatoren"><h2 id="52E7E10C"><bdi class="secno">6. </bdi>Kwaliteitsindicatoren</h2><p>Bestaande indicatoren eventueel aanpassen om deze nog steeds zinvol te laten zijn. Opvoeren van nieuwe indicatoren is niet gewenst.</p>
+</section>
+      <section class="chapter" id="beheeraspecten"><h2 id="47426A27"><bdi class="secno">7. </bdi>Beheeraspecten</h2><p>De werkafspraak wordt vastgesteld als tijdelijke aanvulling op de standaard en kan bij een volgende formele standaardwijziging (bijv. IMGeo 3.0) worden opgenomen.</p>
+</section>
+      <section class="appendix" id="bijlage-voorbeelden-van-afbakening1"><h2 id="47F5EA8C"><bdi class="secno">A. </bdi>Bijlage voorbeelden van afbakening<sup>1</sup></h2><section id="a-situatie-pand-met-overbouw-en-onderbouw-kelder-die-groter-is-dan-het-pand"><h3 id="4033CD55"><bdi class="secno">A.1 </bdi>A] Situatie: pand met overbouw en onderbouw (kelder) die groter is dan het pand.</h3><p><img src="media/image1.png" alt="Afbeelding 769534744" style="width: 100%;"></p>
+</section><section id="b-situatie-pand-bestaande-uit-2-bovengrondse-ingangen-multivlak-en-als-onderbouw-een-ondergrondse-parkeergarage-met-dezelfde-bag-identificatie-1-bag-pand-2-bgt-panden"><h3 id="67869ACD"><bdi class="secno">A.2 </bdi>B] situatie: pand&nbsp; bestaande uit 2 bovengrondse ingangen (multivlak) en als onderbouw een ondergrondse parkeergarage met dezelfde BAG-identificatie: 1 BAG pand, 2 BGT panden.</h3><p><img src="media/image2.png" alt="Afbeelding 309770057" style="width: 100%;"></p>
+</section><section id="c-situatie-van-een-flat-met-een-grote-afzonderlijke-en-geheel-ondergrondse-pand-parkeergarage-2-bag-panden-2-bgt-panden"><h3 id="1EE54FDE"><bdi class="secno">A.3 </bdi>C] situatie van een flat met een grote afzonderlijke en geheel ondergrondse pand (parkeergarage): 2 BAG panden, 2 BGT panden.</h3><p><img src="media/image3.png" alt="Afbeelding 1874467709" style="width: 100%;"></p>
+</section><section id="d-voorbeeld-van-meerdere-overbouwen-bij-een-pand"><h3 id="73F77CBD"><bdi class="secno">A.4 </bdi>D] Voorbeeld van meerdere overbouwen bij een pand</h3><p>In onderstaand voorbeeld is een pand getekend, waaraan 2 overbouw constructies hangen. De afbakening van de geometrie van de overbouwen zou op 3 manieren kunnen plaatsvinden.<br>Manier 3 is de enige manier die toegestaan is.<br><img src="media/image4.png" alt="Afbeelding 229803176" style="width: 84.4196741032371%;"></p>
+</section></section>
+   
+
+<p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Terug naar boven">↑</abbr></a>
+  </p><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement | null} */
+  let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement | null} */
+        const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement | null} */
+    const caret = panel.querySelector(".caret");
+    if (caret) caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  /**
+   * @param {KeyboardEvent} event
+   */
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement | null} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://gitdocumentatie.logius.nl/publicatie/respec/fixup.js"></script></body></html>
